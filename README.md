@@ -177,7 +177,8 @@ CERT_FILE=cert.pem KEY_FILE=key.pem python run_all.py
 | `OLLAMA_MODEL` | `qwen2.5:3b` | Модель Ollama для обезличивания |
 | `LLM_BACKEND` | `ollama` | Нейросеть обезличивания: `ollama` (локально) или `gigachat` (облако Сбера, только для экспериментов на синтетических данных: в облако уходит текст, где имена ещё не скрыты) |
 | `GIGACHAT_AUTH_KEY` | — | Ключ авторизации GigaChat API (Authorization key). Хранить вне репозитория |
-| `GIGACHAT_MODEL` | `GigaChat-2-Max` | Модель GigaChat |
+| `GIGACHAT_MODEL` | `GigaChat-3-Ultra` | Модель GigaChat |
+| `GIGACHAT_API_URL` | `https://api.giga.chat/v1` | Базовый URL GigaChat API |
 | `GIGACHAT_CA_FILE` | — | Корневой сертификат НУЦ Минцифры (без него Python не доверяет серверу GigaChat) |
 | `GIGACHAT_SCOPE` | `GIGACHAT_API_PERS` | Версия API: физлица; `GIGACHAT_API_B2B`, `GIGACHAT_API_CORP` — юрлица |
 | `TRANSCRIPT_DAYS` | `30` | Срок хранения исходной расшифровки, дней |

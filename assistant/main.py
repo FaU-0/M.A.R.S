@@ -4,7 +4,7 @@
 Нейросеть выбирает LLM_BACKEND:
 - ollama (по умолчанию) — локально: OLLAMA_URL (http://127.0.0.1:11434), OLLAMA_MODEL (qwen2.5:3b);
 - gigachat — облако Сбера, только для экспериментов на синтетических данных: в облако уходит текст,
-  где имена ещё не скрыты. GIGACHAT_AUTH_KEY (ключ авторизации), GIGACHAT_MODEL (GigaChat-2-Max),
+  где имена ещё не скрыты. GIGACHAT_AUTH_KEY (ключ авторизации), GIGACHAT_MODEL (GigaChat-3-Ultra),
   GIGACHAT_CA_FILE (сертификат НУЦ Минцифры), GIGACHAT_SCOPE, GIGACHAT_API_URL, GIGACHAT_OAUTH_URL.
 Без нейросети сервис не готов (/ready 503) и /v1/deidentify отвечает 503: обезличивание без нейросети
 пропускает имена, поэтому такой текст в отчёт не пускается, а задание ждёт в очереди gateway.
@@ -30,7 +30,7 @@ OLLAMA = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
 BACKEND = os.environ.get("LLM_BACKEND", "ollama").strip().lower()
 if BACKEND not in ("ollama", "gigachat"):
     raise SystemExit("LLM_BACKEND: ollama или gigachat, а не %r" % BACKEND)
-MODEL = os.environ.get("GIGACHAT_MODEL", "GigaChat-2-Max") if BACKEND == "gigachat" else os.environ.get("OLLAMA_MODEL", "qwen2.5:3b")
+MODEL = os.environ.get("GIGACHAT_MODEL", "GigaChat-3-Ultra") if BACKEND == "gigachat" else os.environ.get("OLLAMA_MODEL", "qwen2.5:3b")
 log = logging.getLogger("mars.assistant")
 _RUN = threading.Lock()  # Ollama: процессор один; GigaChat: у физлица один поток. Окна идут по очереди
 

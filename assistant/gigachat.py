@@ -19,7 +19,7 @@ import uuid
 from typing import Callable
 
 OAUTH_URL = "https://ngw.devices.sberbank.ru:9443/api/v2/oauth"
-API_URL = "https://gigachat.devices.sberbank.ru/api/v1"
+API_URL = "https://api.giga.chat/v1"
 SCOPE = "GIGACHAT_API_PERS"  # физлица
 TEMPERATURE = 0.001  # API не принимает 0; меньше 0,001 — режим строгого контроля
 REFRESH_BEFORE_S = 60
